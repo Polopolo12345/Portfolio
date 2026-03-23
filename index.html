@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+<nav class="navbar">
+  <h1 class="logo">Portfolio</h1>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="home" class="h-screen flex flex-col justify-center items-center text-center opacity-0">
+  <h1 class="text-6xl font-bold hero gradient-text">Hi, I'm Tran Kien Vu</h1>
+  <p class="text-gray-400">Full Stack Developer</p>
+</section>
+
+<section id="about" class="p-12 max-w-4xl mx-auto opacity-0">
+  <h2 class="text-4xl font-bold mb-6">Bio</h2>
+  <p class="text-gray-300 leading-relaxed">
+    I am a passionate developer with a love for creating interactive and efficient web applications. My journey started with small projects and has grown into designing full-stack systems that impact users daily. I thrive on learning new technologies and solving challenging problems.
+  </p>
+</section>
+
+<section id="resume" class="p-12 max-w-4xl mx-auto opacity-0">
+  <h2 class="text-4xl font-bold mb-6">Resume</h2>
+  <p class="text-gray-300 mb-4">
+    <strong>Experience:</strong> 3+ years in web development, specializing in JavaScript, ASP.NET Core, and modern front-end frameworks.
+  </p>
+  <p class="text-gray-300 mb-4">
+    <strong>Education:</strong> Advance Diploma in Computer Science, George Brown College
+  </p>
+  <p class="text-gray-300 mb-4">
+    <strong>Skills:</strong> HTML, CSS, Tailwind, JavaScript, C#, React, GSAP, SQL Server
+  </p>
+  <a href="resume/Kien_Vu_Tran_r_final.pdf" class="btn mt-2 inline-block">View Resume</a>
+</section>
+
+<section id="philosophy" class="p-12 max-w-4xl mx-auto opacity-0">
+  <h2 class="text-4xl font-bold mb-6">Career Philosophy</h2>
+  <p class="text-gray-300 leading-relaxed">
+    “We are the facilitators of our own creative evolution.” – Bill Hicks.<br><br>
+    I believe in continuously evolving through creativity and discipline. My motivation is to build solutions that make life easier while growing as a professional and pushing the boundaries of what technology can achieve.
+  </p>
+</section>
+
+<section id="projects" class="p-12 max-w-5xl mx-auto text-center">
+  <h2 class="text-4xl font-bold mb-10">Projects</h2>
+
+  <div class="slider">
+    <div class="slide active opacity-0">
+      <h3 class="text-2xl font-bold mb-2">Locker Rental System</h3>
+      <p class="text-gray-400 mb-4">A full-stack web application for managing locker rentals. Users can browse available lockers, reserve and pay for them online, and track their rental history. The system includes a secure admin dashboard for managing lockers, reviewing bookings, and generating daily, weekly, and monthly reports. It ensures seamless operations and real-time availability updates.</p>
+      <a href="projects/locker.html" class="btn">More Details</a>
+    </div>
+
+    <div class="slide opacity-0">
+      <h3 class="text-2xl font-bold mb-2">Silence</h3>
+      <p class="text-gray-400 mb-4">A real-time messaging application that allows users to send and receive instant messages. Features include online status indicators, typing notifications, message history, and group chats. Built using Node.js, Socket.IO, and Tailwind CSS, the app provides a smooth user experience with minimal latency. It demonstrates practical skills in WebSockets and real-time web architecture.</p>
+      <a href="projects/chat-app-1.html" class="btn">More Details</a>
+    </div>
+
+    <div class="slide opacity-0">
+      <h3 class="text-2xl font-bold mb-2">Real-Time Chat App 2</h3>
+      <p class="text-gray-400 mb-4">A scalable chat platform designed to support multiple users and live interactions efficiently. It includes features such as user authentication, secure message storage, real-time notifications, and dynamic chat rooms. Built with React, Firebase, and Tailwind CSS, this project demonstrates modern frontend and backend integration with cloud services for real-time data synchronization and scalability.</p>
+      <a href="projects/chat-app-2.html" class="btn">More Details</a>
+    </div>
+  </div>
+
+  <div class="mt-6 space-x-4">
+    <button onclick="prevSlide()" class="btn">Prev</button>
+    <button onclick="nextSlide()" class="btn">Next</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="p-12 max-w-xl mx-auto opacity-0">
+  <h2 class="text-4xl font-bold mb-6">Contact</h2>
+  <form class="space-y-4">
+    <input type="text" placeholder="Name" class="input" />
+    <input type="email" placeholder="Email" class="input" />
+    <textarea placeholder="Message" class="input"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Fade in hero on page load
+  gsap.fromTo("#home", { opacity: 0, y: -50}, { opacity: 1, y: 0, duration: 1 });
+
+  // Fade in each section on scroll
+  gsap.utils.toArray("section").forEach(section => {
+    gsap.fromTo(section,
+      {opacity: 0, y: 50},
+      {opacity: 1, y: 0, duration: 1,
+        scrollTrigger: {
+            trigger: section,
+            start: "top 80%"
+      }
+    }
+    );
+  });
+
+  // Fade in each project item in the slider on scroll
+  gsap.utils.toArray(".slide").forEach((slide, i) => {
+    gsap.from(slide, {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      delay: i * 0.2,
+      scrollTrigger: {
+        trigger: "#projects",
+        start: "top 80%"
+      }
+    });
+  });
+
+  // Simple slider navigation (fade in next project)
+  let current = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+    slides.forEach((s, i) => {
+        if (i === index) {
+        s.classList.add("active");
+        gsap.to(s, { opacity: 1, duration: 0.6, x: 0 });
+        } else {
+        s.classList.remove("active");
+        gsap.set(s, { opacity: 0, x: 100 });
+        }
+    });
+    }
+
+    function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+    }
+
+    function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+    }
+</script>
+</body>
+</html>
