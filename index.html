@@ -1,152 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Premium Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <link rel="stylesheet" href="index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tran Kien Vu – Software Developer</title>
+<meta name="description" content="Portfolio of Tran Kien Vu, a full-stack software developer graduating from George Brown College in 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // Light theme by default; the visitor's choice is remembered.
+  var theme = 'light';
+  try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  document.documentElement.dataset.theme = theme;
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<style>
+  :root {
+    --bg: #f5f6fa; --surface: #ffffff; --ink: #12172b; --muted: #596079;
+    --line: #dfe2ec; --accent: #2f5bff; --accent-ink: #ffffff;
+    --ok: #178a5c; --busy: #e3e6f0;
+  }
+  [data-theme="dark"] {
+    --bg: #0d111f; --surface: #151b2e; --ink: #eef0f8; --muted: #9aa2bd;
+    --line: #262e48; --accent: #8aa4ff; --accent-ink: #0d111f;
+    --ok: #3ddc97; --busy: #262e48;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font: 400 17px/1.6 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
+  ul { list-style: none; padding: 0; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font: 800 20px 'Bricolage Grotesque', sans-serif; color: var(--ink); text-decoration: none; }
+  nav { display: flex; gap: 22px; align-items: center; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .toggle { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  .hero { padding: 96px 0 64px; }
+  .hero h1 { font-size: clamp(52px, 10vw, 112px); font-weight: 800; }
+  .lead { max-width: 580px; font-size: 20px; color: var(--muted); margin: 24px 0 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: transparent; transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; margin-bottom: 12px; }
+  .sub { color: var(--muted); max-width: 560px; margin-bottom: 40px; }
+
+  .projects { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .preview { min-height: 230px; background: var(--bg); border-bottom: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .card h3 { font-size: 28px; font-weight: 800; }
+  .card p { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .link { margin-top: auto; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  .lockers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; max-width: 340px; }
+  .lockers button { aspect-ratio: 1; border-radius: 6px; border: 2px solid var(--ok); background: transparent; color: var(--ok); font-size: 12px; font-weight: 700; }
+  .lockers button[aria-pressed="true"] { background: var(--busy); border-color: var(--busy); color: var(--muted); }
+
+  .chat { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble { padding: 8px 14px; border-radius: 14px; max-width: 78%; font-size: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .bubble.me { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .typing { display: flex; gap: 4px; padding: 12px 14px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; }
+  .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  .skills { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .skills h3 { font-size: 22px; margin-bottom: 12px; }
+  .skills li { padding: 6px 0; border-top: 1px solid var(--line); }
+
+  .rows > div { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .rows dt { color: var(--muted); font-size: 15px; }
+  .rows dd strong { display: block; font-size: 19px; }
+  .rows dd span { color: var(--muted); }
+
+  .about { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .about p + p { margin-top: 14px; }
+  blockquote { border-left: 4px solid var(--accent); padding-left: 20px; font: 600 24px/1.3 'Bricolage Grotesque', sans-serif; }
+  blockquote cite { display: block; margin-top: 10px; font: 400 15px 'DM Sans', sans-serif; color: var(--muted); }
+
+  .contact h2 { font-size: clamp(40px, 7vw, 72px); }
+  .live { min-height: 24px; color: var(--ok); font-size: 14px; margin-top: 12px; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    nav a { display: none; }
+    .rows > div { grid-template-columns: 1fr; }
+    .hero { padding-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .typing i { animation: none; opacity: .6; }
+    .btn { transition: none; }
+  }
+</style>
 </head>
-<body class="bg-gray-900 text-gray-100">
+<body>
 
-<nav class="navbar">
-  <h1 class="logo">Portfolio</h1>
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Kien Vu</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <button class="toggle" id="theme" type="button" aria-label="Switch color theme">Dark mode</button>
+    </nav>
   </div>
-</nav>
+</header>
 
-<section id="home" class="h-screen flex flex-col justify-center items-center text-center opacity-0">
-  <h1 class="text-6xl font-bold hero gradient-text">Hi, I'm Tran Kien Vu</h1>
-  <p class="text-gray-400">Full Stack Developer</p>
-</section>
-
-<section id="about" class="p-12 max-w-4xl mx-auto opacity-0">
-  <h2 class="text-4xl font-bold mb-6">Bio</h2>
-  <p class="text-gray-300 leading-relaxed">
-    I am a passionate developer with a love for creating interactive and efficient web applications. My journey started with small projects and has grown into designing full-stack systems that impact users daily. I thrive on learning new technologies and solving challenging problems.
-  </p>
-</section>
-
-<section id="resume" class="p-12 max-w-4xl mx-auto opacity-0">
-  <h2 class="text-4xl font-bold mb-6">Resume</h2>
-  <p class="text-gray-300 mb-4">
-    <strong>Experience:</strong> 3+ years of study in web development, specializing in JavaScript, ASP.NET Core, and modern front-end frameworks.
-  </p>
-  <p class="text-gray-300 mb-4">
-    <strong>Education:</strong> Advance Diploma in Computer Science, George Brown College
-  </p>
-  <p class="text-gray-300 mb-4">
-    <strong>Skills:</strong> HTML, CSS, Tailwind, JavaScript, C#, React, GSAP, SQL Server
-  </p>
-  <a href="resume/Kien_Vu_Tran_r_final.pdf" class="btn mt-2 inline-block">View Resume</a>
-</section>
-
-<section id="philosophy" class="p-12 max-w-4xl mx-auto opacity-0">
-  <h2 class="text-4xl font-bold mb-6">Career Philosophy</h2>
-  <p class="text-gray-300 leading-relaxed">
-    “We are the facilitators of our own creative evolution.” – Bill Hicks.<br><br>
-    I believe in continuously evolving through creativity and discipline. My motivation is to build solutions that make life easier while growing as a professional and pushing the boundaries of what technology can achieve.
-  </p>
-</section>
-
-<section id="projects" class="p-12 max-w-5xl mx-auto text-center">
-  <h2 class="text-4xl font-bold mb-10">Projects</h2>
-
-  <div class="slider">
-    <div class="slide active opacity-0">
-      <h3 class="text-2xl font-bold mb-2">Locker Rental System</h3>
-      <p class="text-gray-400 mb-4">A full-stack web application for managing locker rentals. Users can browse available lockers, reserve and pay for them online, and track their rental history. The system includes a secure admin dashboard for managing lockers, reviewing bookings, and generating daily, weekly, and monthly reports. It ensures seamless operations and real-time availability updates.</p>
-      <a href="https://github.com/Polopolo12345/Locker-Rental-System" class="btn">More Details</a>
-    </div>
-
-    <div class="slide opacity-0">
-      <h3 class="text-2xl font-bold mb-2">Real-Time Chat App</h3>
-      <p class="text-gray-400 mb-4">A scalable chat platform designed to support multiple users and live interactions efficiently. It includes features such as user authentication, secure message storage, real-time notifications, and dynamic chat rooms. Built with React, Firebase, and Tailwind CSS, this project demonstrates modern frontend and backend integration with cloud services for real-time data synchronization and scalability.</p>
-      <a href="https://github.com/Polopolo12345/Chat-app" class="btn">More Details</a>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Tran Kien Vu</h1>
+      <p class="lead">Software developer finishing at George Brown College in 2026. I build full-stack web apps, from the database to the screen.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="resume/Tran_Kien_Vu_Resume.pdf">Download resume</a>
+      </div>
+      <ul class="facts">
+        <li>Advanced Diploma, Computer Programming and Analysis</li>
+        <li>AWS Solutions Architect Associate</li>
+        <li>IEEEXtreme competitor, twice</li>
+        <li>English, Vietnamese, Cantonese</li>
+      </ul>
     </div>
   </div>
 
-  <div class="mt-6 space-x-4">
-    <button onclick="prevSlide()" class="btn">Prev</button>
-    <button onclick="nextSlide()" class="btn">Next</button>
-  </div>
-</section>
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Two full-stack apps I built end to end. Both run on real data, with accounts and an admin side.</p>
+      <div class="projects">
 
-<!-- CONTACT -->
-<section id="contact" class="p-12 max-w-xl mx-auto opacity-0">
-  <h2 class="text-4xl font-bold mb-6">Contact</h2>
-  <form class="space-y-4">
-    <input type="text" placeholder="Name" class="input" />
-    <input type="email" placeholder="Email" class="input" />
-    <textarea placeholder="Message" class="input"></textarea>
-    <button class="btn">Send Message</button>
-  </form>
-</section>
+        <article class="card">
+          <div class="preview">
+            <div class="lockers" id="lockers" role="group" aria-label="Locker availability demo"></div>
+            <p class="hint">Try it: tap a locker to book it.</p>
+          </div>
+          <div class="body">
+            <h3>Locker Rental System</h3>
+            <p>Users browse available lockers, reserve and pay online, and track their rental history. A secure admin dashboard manages lockers, reviews bookings, and generates daily, weekly, and monthly reports, with real-time availability.</p>
+            <ul class="tags"><li>Full-stack</li><li>Payments</li><li>Admin dashboard</li><li>Reports</li></ul>
+            <a class="link" href="https://github.com/Polopolo12345/Locker-Rental-System">View the code on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="preview">
+            <div class="chat" aria-hidden="true">
+              <div class="bubble">Is the room live yet?</div>
+              <div class="bubble me">Yes, messages sync instantly.</div>
+              <div class="bubble typing"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="body">
+            <h3>Real-Time Chat App</h3>
+            <p>A scalable chat platform for many users at once: authentication, secure message storage, real-time notifications, and dynamic chat rooms, synced through the cloud.</p>
+            <ul class="tags"><li>React</li><li>Firebase</li><li>Tailwind CSS</li><li>Real-time sync</li></ul>
+            <a class="link" href="https://github.com/Polopolo12345/Chat-app">View the code on GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">The tools I use to build and ship.</p>
+      <div class="skills">
+        <div>
+          <h3>Front end</h3>
+          <ul><li>HTML and CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li><li>GSAP animation</li></ul>
+        </div>
+        <div>
+          <h3>Back end and data</h3>
+          <ul><li>C# and ASP.NET Core MVC</li><li>SQL Server</li><li>Firebase</li><li>API development</li></ul>
+        </div>
+        <div>
+          <h3>Cloud and teamwork</h3>
+          <ul><li>AWS (Solutions Architect Associate)</li><li>Problem-solving</li><li>Time management</li><li>Team collaboration</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap">
+      <h2>Background</h2>
+      <p class="sub">Where I studied, what I earned, and how I think about the work.</p>
+      <dl class="rows">
+        <div>
+          <dt>2023 – 2026</dt>
+          <dd><strong>Advanced Diploma, Computer Programming and Analysis</strong><span>George Brown College, Toronto. Software design, object-oriented programming, UI/UX, database management, and API development, including a Smart Inventory Management System in ASP.NET Core MVC.</span></dd>
+        </div>
+        <div>
+          <dt>Certification</dt>
+          <dd><strong>AWS Solutions Architect Associate</strong><span>Cloud architecture on Amazon Web Services.</span></dd>
+        </div>
+        <div>
+          <dt>Competitions</dt>
+          <dd><strong>IEEEXtreme programming contest, twice</strong><span>Timed team problem-solving that sharpened my algorithms and teamwork.</span></dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd><strong>English, Vietnamese, Cantonese</strong><span>Advanced English. Fluent Vietnamese and Cantonese.</span></dd>
+        </div>
+      </dl>
+      <div class="about" style="margin-top:48px">
+        <div>
+          <p>I like building things people use every day, and I learn fastest by shipping. My projects grew from small experiments into systems with accounts, payments, and admin tools.</p>
+          <p>I'm looking for a developer role where I can keep learning on a real team.</p>
+        </div>
+        <blockquote>“We are the facilitators of our own creative evolution.”<cite>Bill Hicks</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p class="sub">I'm open to junior and graduate software developer roles. Email is the fastest way to reach me.</p>
+      <div class="actions">
+        <button class="btn primary" id="copy" type="button">Copy email address</button>
+        <a class="btn" href="https://www.linkedin.com/in/kien-vu-tran-914966283/">LinkedIn</a>
+        <a class="btn" href="https://github.com/Polopolo12345">GitHub</a>
+      </div>
+      <p class="live" id="copied" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Tran Kien Vu · Toronto and Ho Chi Minh City</div>
+</footer>
 
 <script>
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Fade in hero on page load
-  gsap.fromTo("#home", { opacity: 0, y: -50}, { opacity: 1, y: 0, duration: 1 });
-
-  // Fade in each section on scroll
-  gsap.utils.toArray("section").forEach(section => {
-    gsap.fromTo(section,
-      {opacity: 0, y: 50},
-      {opacity: 1, y: 0, duration: 1,
-        scrollTrigger: {
-            trigger: section,
-            start: "top 80%"
-      }
-    }
-    );
+  // Theme toggle
+  var root = document.documentElement, themeBtn = document.getElementById('theme');
+  function syncLabel() { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; }
+  syncLabel();
+  themeBtn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    syncLabel();
   });
 
-  // Fade in each project item in the slider on scroll
-  gsap.utils.toArray(".slide").forEach((slide, i) => {
-    gsap.from(slide, {
-      opacity: 0,
-      y: 50,
-      duration: 1,
-      delay: i * 0.2,
-      scrollTrigger: {
-        trigger: "#projects",
-        start: "top 80%"
-      }
+  // Locker demo: some lockers start booked, tap to toggle
+  var grid = document.getElementById('lockers');
+  var booked = [2, 3, 7, 10, 13, 14, 19, 22];
+  for (var i = 1; i <= 24; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = i;
+    b.setAttribute('aria-pressed', booked.indexOf(i) > -1 ? 'true' : 'false');
+    b.setAttribute('aria-label', 'Locker ' + i);
+    b.addEventListener('click', function () {
+      this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
+    grid.appendChild(b);
+  }
+
+  // Copy email
+  document.getElementById('copy').addEventListener('click', function () {
+    var note = document.getElementById('copied');
+    var done = function () { note.textContent = 'Email address copied.'; };
+    if (navigator.clipboard) { navigator.clipboard.writeText('carltran2005@gmail.com').then(done); }
+    else { note.textContent = 'carltran2005@gmail.com'; }
   });
 
-  // Simple slider navigation (fade in next project)
-  let current = 0;
-    const slides = document.querySelectorAll(".slide");
-
-    function showSlide(index) {
-    slides.forEach((s, i) => {
-        if (i === index) {
-        s.classList.add("active");
-        gsap.to(s, { opacity: 1, duration: 0.6, x: 0 });
-        } else {
-        s.classList.remove("active");
-        gsap.set(s, { opacity: 0, x: 100 });
-        }
-    });
+  // One page-load reveal for the hero
+  window.addEventListener('load', function () {
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.from('.hero .wrap > *', { opacity: 0, y: 28, duration: 0.7, stagger: 0.1, ease: 'power2.out' });
     }
-
-    function nextSlide() {
-    current = (current + 1) % slides.length;
-    showSlide(current);
-    }
-
-    function prevSlide() {
-    current = (current - 1 + slides.length) % slides.length;
-    showSlide(current);
-    }
+  });
 </script>
 </body>
 </html>
